@@ -9,6 +9,7 @@ const routes = {
   "/work": true,
   "/blog": true,
   "/gallery": true,
+  "/demo/law-ai-agent": true,
 };
 
 const display = {
@@ -174,17 +175,17 @@ const mailchimp = {
 // default schema data
 const schema = {
   logo: "",
-  type: "Organization",
-  name: "Once UI",
+  type: "Person",
+  name: "Hao Yi Lee",
   description: home.description,
-  email: "lorant@once-ui.com",
+  email: "lee1hao2yi3@gmail.com",
 };
 
 // social links
 const sameAs = {
-  threads: "https://www.threads.com/@once_ui",
-  linkedin: "https://www.linkedin.com/company/once-ui/",
-  discord: "https://discord.com/invite/5EyAQ4eNdS",
+  threads: "https://www.threads.com",
+  linkedin: "https://www.linkedin.com/in/haoyilee99",
+  github: "https://github.com/lee1hao2yi3",
 };
 
 export { display, mailchimp, routes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle };

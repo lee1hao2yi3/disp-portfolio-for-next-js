@@ -58,13 +58,13 @@ const home = {
   headline: <>Building bridges between design and code</>,
   featured: {
     display: true,
-    title: <>Recent project: <strong className="ml-4">Once UI</strong></>,
-    href: "/work/building-once-ui-a-customizable-design-system",
+    title: <>Featured project: <strong className="ml-4">Malaysian Law AI Agent</strong></>,
+    href: "/work/malaysian-law-ai-agent",
   },
   subline: (
     <>
-      I'm Selene, a design engineer at <Logo icon="/trademarks/wordmark-dark.svg" style={{ display: "inline-flex", top: "0.25em", marginLeft: "-0.25em" }}/>, where I craft intuitive
-      <br /> user experiences. After hours, I build my own projects.
+      I'm Hao Yi, a full-stack & AI systems engineer crafting intuitive user experiences
+      <br /> and intelligent RAG applications. After hours, I explore AI agents and embedded systems.
     </>
   ),
 };
@@ -187,6 +187,18 @@ const about = {
           {
             src: "/images/projects/project-01/cover-04.jpg",
             alt: "Project image",
+            width: 16,
+            height: 9,
+          },
+        ],
+      },
+      {
+        title: "AI & RAG Engineering",
+        description: <>Developing domain-specific RAG agents using LangChain, FAISS vector embeddings, FastAPI, and LLMs.</>,
+        images: [
+          {
+            src: "/images/projects/law-ai-agent/cover.jpg",
+            alt: "Malaysian Law AI Agent",
             width: 16,
             height: 9,
           },

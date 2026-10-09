@@ -1,0 +1,87 @@
+---
+title: "Malaysian Law AI Agent (Legal InfoBot)"
+publishedAt: "2024-10-09"
+summary: "An autonomous AI legal assistant specializing in Malaysian transportation law and citizen rights, built using RAG, FAISS vector embeddings, FastAPI, and Next.js."
+images:
+  - "/images/projects/law-ai-agent/cover.jpg"
+team:
+  - name: "Hao Yi Lee"
+    role: "AI & Full-Stack Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/haoyilee99"
+link: "/demo/law-ai-agent"
+---
+
+## Live Interactive Demo
+
+Test the agent in real time below. Ask questions about Malaysian traffic summons (*saman*), police roadblock procedures, accident handling, or e-hailing regulations:
+
+<LawBotDemo />
+
+---
+
+## Overview
+
+Navigating statutory legislation and understanding citizen rights under Malaysian transportation law can be intimidating for the general public. The **Malaysian Law AI Agent** is a domain-specialized legal technology solution designed to democratize legal comprehension.
+
+Powered by **Retrieval-Augmented Generation (RAG)**, the system grounds every response in statutory Malaysian law acts and verified legal aid publications, completely eliminating common LLM hallucinations while enforcing strict safety disclaimers.
+
+---
+
+## Core Knowledge Base
+
+The system embeds and indexes three foundational Malaysian legal documents:
+
+1. **Road Transport Act 1987 (Act 333)**
+   - Statutory regulations for vehicle licensing, speed limits, accident reporting within 24 hours, and compounding of traffic summons.
+   - 2020 Amendments addressing intoxicated and reckless driving penalties (Sections 41–45).
+
+2. **The Bar Council Red Book (*The Police and Your Basic Rights*)**
+   - Citizen rights during police stops and roadblocks (*Kad Kuasa* authority cards).
+   - Rules of engagement for questioning, searches, and arrest protocols.
+
+3. **Land Public Transport Act 2010 (Act 715)**
+   - E-Hailing regulations (Grab, AirAsia Ride, Maxim).
+   - Commercial vehicle licensing, Public Service Vehicle (PSV) requirements, and consumer rights under APAD (*Agensi Pengangkutan Awam Darat*).
+
+---
+
+## Technical Architecture
+
+```
+User Query
+    │
+    ▼
+Next.js Frontend / App Router
+    │
+    ▼
+FastAPI Backend (Raspberry Pi Local / Edge)
+    │
+    ├── HuggingFace Sentence-Transformers (all-MiniLM-L6-v2)
+    │     └── Computes query embedding vector (CPU-optimized)
+    │
+    ├── In-Memory FAISS Vector Store (Cosine Distance Strategy)
+    │     └── Top-K similarity search over 1,124 statutory chunks
+    │
+    ├── Relevance Threshold Guard (0.8 Cutoff)
+    │     ├── Relevant Context ───► Gemini Grounded RAG Generation
+    │     └── Score Below 0.8  ───► Google Search Grounded Fallback
+    │
+    ▼
+Streaming Structured Response with Legal Citations
+```
+
+### Engineering Highlights & Challenges
+
+- **Cosine Distance Normalization in FAISS**: Default L2 distance metrics can produce unbounded or counter-intuitive relevance scores. We configured FAISS with `DistanceStrategy.COSINE` to enforce clean relevance scoring between 0.0 and 1.0.
+- **Strict Anti-Hallucination Guardrails**: Prompts enforce a strict protocol: the model is explicitly forbidden from citing outside knowledge when legal context is provided, outputting a sentinel `NO_CONTEXT` signal if the documentation does not contain an authoritative answer.
+- **Edge Deployment on Raspberry Pi**: The entire embedding pipeline runs efficiently on CPU using `all-MiniLM-L6-v2`, enabling local privacy-preserving vector search without requiring dedicated GPU infrastructure.
+
+---
+
+## Technologies Used
+
+- **Framework**: Next.js 15, React 19, Once UI System
+- **Backend**: Python 3, FastAPI, Uvicorn (Systemd Daemon)
+- **AI / ML**: LangChain, FAISS Vector Database, HuggingFace Transformers, Google Gemini
+- **Infrastructure**: Linux, HAProxy, Docker, Raspberry Pi OS
