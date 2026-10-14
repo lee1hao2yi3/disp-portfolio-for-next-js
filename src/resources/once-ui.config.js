@@ -10,6 +10,7 @@ const routes = {
   "/blog": true,
   "/gallery": true,
   "/demo/law-ai-agent": true,
+  "/demo/enterprise-ai": true,
 };
 
 const display = {

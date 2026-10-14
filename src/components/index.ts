@@ -9,3 +9,10 @@ export { ScrollToHash } from "@/components/ScrollToHash";
 export { ThemeToggle } from "@/components/ThemeToggle";
 export { CustomMDX } from "@/components/mdx";
 export { LawBotDemo } from "@/components/LawBotDemo";
+export {
+  CoSecDemo,
+  OptiRiskDemo,
+  TelemetryDemo,
+  PilotModal,
+  GuardrailsModal,
+} from "@/components/enterprise-ai";

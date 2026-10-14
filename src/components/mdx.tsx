@@ -24,6 +24,7 @@ import {
 } from "@once-ui-system/core";
 import { YouTube } from "./blog/YouTube";
 import { LawBotDemo } from "./LawBotDemo";
+import { CoSecDemo, OptiRiskDemo, TelemetryDemo } from "./enterprise-ai";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -192,6 +193,9 @@ const components = {
   SmartLink,
   YouTube,
   LawBotDemo,
+  CoSecDemo,
+  OptiRiskDemo,
+  TelemetryDemo,
 };
 
 type CustomMDXProps = MDXRemoteProps & {

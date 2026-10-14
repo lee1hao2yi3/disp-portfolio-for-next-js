@@ -1,0 +1,85 @@
+---
+title: "Enterprise AI Systems & Live Showcase Suite"
+publishedAt: "2026-10-14"
+summary: "A production-grade enterprise AI demo suite tailored for Cradle grant evaluators and corporate secretarial/fintech stakeholders, featuring CoSecAI (SSM CA2016), OptiRisk (XAI Underwriting), and Telemetry Engine (DuckDB)."
+images:
+  - "/images/projects/enterprise-ai/cover.jpg"
+team:
+  - name: "Hao Yi Lee"
+    role: "Lead AI & Full-Stack Systems Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/haoyilee99"
+link: "/demo/enterprise-ai"
+---
+
+## Executive Summary
+
+Developed for technology grant evaluators (**Cradle Fund / CIP Spark / CIP Sprint**), institutional venture partners, and Malaysian corporate service providers, this suite presents three production-grade, domain-specialized enterprise AI systems:
+
+1. **Flagship Demo: CoSecAI** – Autonomous Malaysian Corporate Secretarial & SSM Compliance Resolution Playground (Companies Act 2016 Section 297).
+2. **Project 2: OptiRisk** – Two-Stage Explainable AI (XAI) Credit Risk & Dynamic Limit Optimizer with real-time SHAP feature contribution visualization.
+3. **Project 3: Telemetry Engine** – Distributed Streaming Ingestion & Anomaly Detection Pipeline with real-time metric simulation and DuckDB query explorer.
+
+---
+
+## 1. Flagship: CoSecAI (CA2016 Circular Resolution Generator)
+
+Corporate secretarial administration in Malaysia is burdened by manual drafting of statutory board resolutions, strict 14-day lodgment deadlines under the **Companies Act 2016 (Act 777)**, and emerging **SSM MBRS 2.0 (Malaysian Business Reporting System)** taxonomy requirements.
+
+**CoSecAI** is an autonomous statutory resolution engine that generates legally binding Directors' Circular Resolutions pursuant to Section 297, equipped with an in-process regulatory guardrail checker.
+
+### Live CoSecAI Playground
+
+<CoSecDemo />
+
+### Technical Architecture & Guardrails
+- **Section 297 Compliance**: Enforces statutory recitals, majority assent structures, and notice requirements for private limited companies (*Sendirian Berhad*).
+- **Section 58 Notice**: Automatically calculates 14-day statutory lodgment windows for notification of director changes.
+- **SSM MBRS 2.0 XBRL Taxonomy Alignment**: Pre-formats company registration numbers, statutory entity names, and secretarial lodgment statements for straight-through digital filing.
+
+---
+
+## 2. Project 2: OptiRisk (Explainable AI Credit Underwriting)
+
+Traditional credit scoring models operate as opaque "black boxes," exposing financial institutions to regulatory scrutiny under Bank Negara Malaysia guidelines. **OptiRisk** introduces a two-stage explainable underwriting framework:
+
+- **Stage 1 (Probability of Default & SHAP Attribution)**: Calibrated logistic sigmoid estimation paired with local Shapley feature attributions (distinguishing positive risk mitigators from negative risk drivers).
+- **Stage 2 (Constrained Dynamic Safe Limit)**: Optimizes exposure limits based on cash flow velocity and debt service capacity headroom, accompanied by statutory adverse reason codes.
+
+### Live OptiRisk XAI Playground
+
+<OptiRiskDemo />
+
+---
+
+## 3. Project 3: Distributed Streaming Telemetry & DuckDB Engine
+
+Modern edge computing and financial microservices generate millions of high-frequency telemetry events that overwhelm traditional transactional databases. The **Telemetry Engine** demonstrates a distributed streaming ingestion pipeline capable of sustained micro-batch processing:
+
+- **Live Ingestion**: Simulated ~25,000 events/sec with sub-15ms transit latency across edge clusters.
+- **Statistical Anomaly Detection**: Real-time rolling Z-score calculation flagging infrastructure degradation before SLA breaches occur.
+- **Embedded DuckDB SQL Explorer**: High-performance in-process columnar analytical query engine executing complex multi-node aggregations in sub-millisecond execution times.
+
+### Live Telemetry & DuckDB Explorer
+
+<TelemetryDemo />
+
+---
+
+## Commercial Viability & Technology Readiness (TRL 6)
+
+| Pillar | Metric / Specification |
+| :--- | :--- |
+| **Target Market** | Boutique Malaysian Corporate Secretarial firms, SME alternative lenders, and edge computing operations. |
+| **Regulatory Compliance** | Companies Act 2016 (Act 777), SSM MBRS 2.0, Bank Negara Malaysia Fair Treatment guidelines. |
+| **Privacy & Enclave** | Zero data retention architecture; runs client-side without third-party vendor data leakage. |
+| **Cost Profile** | **$0.00 marginal compute cost** for client-side rule evaluation and analytical synthesis. |
+
+---
+
+## Technology Stack
+
+- **Frontend & Framework**: Next.js 15, React 19, TypeScript 5, Once UI System, Sass
+- **Analytical & Mathematical Engines**: DuckDB WebAssembly / Columnar Simulation, Logistic Sigmoid Calibrator, SHAP Marginal Attribution
+- **Statutory Frameworks**: Companies Act 2016 (Sections 58, 75, 78, 196, 297), SSM MBRS 2.0
+- **Deployment**: Edge Vercel Network, Raspberry Pi 4 Local Gateway, Docker

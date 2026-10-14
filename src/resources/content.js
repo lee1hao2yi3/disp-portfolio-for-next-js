@@ -58,8 +58,8 @@ const home = {
   headline: <>Building bridges between design and code</>,
   featured: {
     display: true,
-    title: <>Featured project: <strong className="ml-4">Malaysian Law AI Agent</strong></>,
-    href: "/work/malaysian-law-ai-agent",
+    title: <>Featured project: <strong className="ml-4">Enterprise AI Systems Suite</strong></>,
+    href: "/work/enterprise-ai-systems",
   },
   subline: (
     <>
@@ -199,6 +199,18 @@ const about = {
           {
             src: "/images/projects/law-ai-agent/cover.jpg",
             alt: "Malaysian Law AI Agent",
+            width: 16,
+            height: 9,
+          },
+        ],
+      },
+      {
+        title: "Enterprise AI & Regulatory Systems",
+        description: <>Building autonomous corporate compliance systems (Companies Act 2016, SSM MBRS 2.0), explainable XAI underwriting engines, and streaming telemetry pipelines.</>,
+        images: [
+          {
+            src: "/images/projects/enterprise-ai/cover.jpg",
+            alt: "Enterprise AI Systems Suite",
             width: 16,
             height: 9,
           },
