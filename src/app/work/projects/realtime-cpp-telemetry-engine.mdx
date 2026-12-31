@@ -1,0 +1,66 @@
+---
+title: "Real-Time C++20 Telemetry & Hardware Engine"
+publishedAt: "2026-11-08"
+summary: "A low-latency, multi-threaded C++20 telemetry processing engine for embedded Linux robotics, Autonomous Mobile Robots (AMRs), and CAN bus / UART hardware interfaces with CCITT CRC-16 frame validation."
+images:
+  - "/images/projects/cpp-telemetry/cover.jpg"
+team:
+  - name: "Hao Yi Lee"
+    role: "Embedded & Systems Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/haoyilee99"
+link: "https://github.com/lee1hao2yi3/realtime-cpp-telemetry-engine"
+---
+
+## Overview
+
+Autonomous Mobile Robots (AMRs) and embedded Linux industrial controllers rely on deterministic, low-latency ingestion of binary hardware frames from CAN bus and UART interfaces. Polling loops waste CPU cycles on constrained edge hardware, while unaligned structs or unchecked packets introduce silent telemetry corruption.
+
+The **Real-Time C++20 Telemetry & Hardware Engine** is a lightweight, zero-spin-lock multi-threaded telemetry pipeline built in modern C++20 for reliable binary frame ingestion, integrity verification, and safety register decoding.
+
+---
+
+## Engineering Architecture
+
+```
+Raw CAN Bus / UART Binary Wire Stream (#pragma pack(1))
+        │
+        ▼
+Producer Thread (Zero-Copy Ownership via std::unique_ptr & std::move)
+        │  Event-Driven Notification (std::condition_variable — zero spin-locking)
+        ▼
+Consumer & Hardware Protocol Decoder
+  ├── CCITT CRC-16 Frame Integrity Check (corrupted frame rejection)
+  ├── Deterministic Bitwise Status Masking (&, |, ~) for Safety States
+  └── Structured Telemetry Output & Diagnostics
+```
+
+---
+
+## Key Technical Features
+
+- **Modern C++20 Concurrency & RAII**: Uses `std::unique_ptr` for deterministic heap ownership, `std::move` for zero-copy packet handoff across threads, and `std::condition_variable` to eliminate CPU-burning spin-locks.
+- **Exact Wire-Format Alignment**: Enforces 1-byte struct packing (`#pragma pack(1)`) so in-memory telemetry headers map cleanly onto raw CAN bus and UART binary payloads.
+- **Deterministic Bitwise Safety Decoding**: Parses hardware status registers and fault flags via direct bitwise masking (`&`, `|`, `~`) for predictable, branch-minimal execution.
+- **CCITT CRC-16 Data Integrity**: Computes and validates CCITT CRC-16 checksums on every incoming binary frame to immediately reject line noise or truncated packets.
+
+---
+
+## Build & Run
+
+```bash
+git clone https://github.com/lee1hao2yi3/realtime-cpp-telemetry-engine.git
+cd realtime-cpp-telemetry-engine
+mkdir build && cd build
+cmake ..
+make
+./telemetry_engine
+```
+
+---
+
+## Technology Stack
+
+- **Language & Standard**: Modern C++20 (`g++` / `clang++`)
+- **Build System**: CMake 3.16+
+- **Concurrency & Protocols**: `std::thread`, `std::condition_variable`, RAII (`std::unique_ptr`), `#pragma pack(1)`, CCITT CRC-16, CAN Bus / UART Wire Framing

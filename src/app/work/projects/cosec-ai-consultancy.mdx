@@ -1,0 +1,62 @@
+---
+title: "CoSec AI — Malaysian Corporate Secretarial Consultancy Demo"
+publishedAt: "2026-12-15"
+summary: "A hardened, zero-dependency Malaysian corporate secretarial AI demo deployed at cosec.autobot.my, featuring a $0 sandbox mode, strict CSP frontend, and VIP-gated Gemini 2.5 Flash statutory drafting."
+images:
+  - "/images/projects/cosec-ai/cover.jpg"
+team:
+  - name: "Hao Yi Lee"
+    role: "Lead AI & Full-Stack Systems Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/haoyilee99"
+link: "https://cosec.autobot.my"
+---
+
+## Overview
+
+Malaysian corporate secretarial firms manage recurring statutory filings, director resolutions, and compliance timelines under the **Companies Act 2016** and **SSM (Suruhanjaya Syarikat Malaysia)** regulations. Building an AI consultancy demo for stakeholders requires both domain accuracy and rock-solid cost/security guardrails so public visitors can explore freely without exposing API budgets.
+
+**CoSec AI** (`cosec.autobot.my`) is a production-deployed Malaysian corporate secretarial AI showcase built to operate at **`$0` marginal infrastructure cost** on Vercel Hobby, pairing an instant zero-cost Sandbox mode with a VIP-gated live **Gemini 2.5 Flash** backend.
+
+---
+
+## Live Demo
+
+- **Production Web App**: [cosec.autobot.my](https://cosec.autobot.my)
+- **Embedded Showcase**: Also featured interactively in the [Enterprise AI Systems Suite](/work/enterprise-ai-systems).
+
+---
+
+## Architecture & Safeguards
+
+```
+Browser Client (Strict CSP: script-src 'self', zero inline scripts/handlers)
+        │
+        ▼
+Vercel Edge Routing (/api/:route* -> /api/index?__route=:route*)
+        │
+        ▼
+Single Python 3 Stdlib Serverless Function (api/index.py — zero pip packages)
+  ├── Default Mode : Instant $0 Deterministic Sandbox Responses
+  └── Live AI Mode : Gemini 2.5 Flash REST API
+        ├── Constant-Time VIP Code Gate (DEMO_ACCESS_CODE)
+        ├── Per-IP (5 req/hr) & Global (40 req/day) Rate Limiting
+        └── Input Bounds: 8,000-char text cap & 1.5 MB image magic-byte validation
+```
+
+---
+
+## Key Engineering Highlights
+
+- **Ultra-Lean Serverless Design**: Consolidated all backend endpoints into a single zero-dependency Python 3 `BaseHTTPRequestHandler` function, eliminating external package bloat and supply-chain risk.
+- **Zero-Cost Public Demo + Abuse Protection**: Evaluators and prospective clients can test workflows immediately in Sandbox mode; live Gemini inference is protected behind constant-time code comparison, dual-tier rate limiting, and strict payload validation.
+- **Defense-in-Depth Frontend Security**: Enforces a strict Content Security Policy (`script-src 'self'`) with zero inline event handlers or scripts, verified by an automated `unittest` suite.
+
+---
+
+## Technology Stack
+
+- **Backend**: Python 3 Stdlib Serverless Function (`api/index.py`, zero third-party packages)
+- **AI Model**: Google Gemini 2.5 Flash REST API (VIP-gated) + Deterministic Sandbox Engine
+- **Frontend**: Vanilla HTML / CSS / JavaScript with Strict CSP
+- **Deployment & DNS**: Vercel Hobby (`$0`), Cloudflare DNS (`cosec.autobot.my`)
