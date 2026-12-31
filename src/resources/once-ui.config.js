@@ -21,9 +21,7 @@ const display = {
 
 // Enable password protection on selected routes
 // Set password in the .env file, refer to .env.example
-const protectedRoutes = {
-  "/work/automate-design-handovers-with-a-figma-to-code-pipeline": true,
-};
+const protectedRoutes = {};
 
 // Import and set font for each variant
 import { Geist } from "next/font/google";

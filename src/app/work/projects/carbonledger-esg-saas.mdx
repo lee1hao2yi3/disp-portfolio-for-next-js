@@ -1,0 +1,66 @@
+---
+title: "CarbonLedger MY — Malaysian SME Carbon Accounting & ESG SaaS"
+publishedAt: "2026-12-20"
+summary: "A deterministic Scope 1, 2, and 3 carbon accounting and ESG reporting SaaS tailored for Malaysian SMEs, combining zero-LLM-math Decimal calculations with Suruhanjaya Tenaga grid factors and IFRS S2 / NSRF exports."
+images:
+  - "/images/projects/carbonledger-esg/cover.jpg"
+team:
+  - name: "Hao Yi Lee"
+    role: "Founder & Principal Systems Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/haoyilee99"
+link: "https://esg.autobot.my"
+---
+
+## Overview
+
+As Malaysia's **National Sustainability Reporting Framework (NSRF)**, **IFRS S2**, and **Bursa Malaysia Centralized Sustainability Intelligence (CSI)** requirements cascade down supply chains, local SMEs need audit-ready carbon accounting without enterprise consulting fees—or the hallucination risks of letting an LLM perform arithmetic.
+
+**CarbonLedger MY** (`esg.autobot.my`) is an ESG SaaS MVP engineered on a strict **"AI extracts evidence, deterministic code calculates emissions"** architecture. Utility bills and fuel receipts can be parsed via pluggable vision/LLM extractors, while every `tCO2e` figure is computed deterministically in pure Python `Decimal` arithmetic with full audit lineage.
+
+---
+
+## Live Demo
+
+- **Production Web App**: [esg.autobot.my](https://esg.autobot.my)
+- Runs in **zero-cost Sandbox mode** by default for instant evaluation, with a constant-time VIP access gate for live Gemini document extraction.
+
+---
+
+## Core Architecture & IP
+
+```
+Utility Bills / Fuel Receipts (PNG, JPEG, WebP, PDF — magic-byte verified <= 1.5 MB)
+        │
+        ▼
+Pluggable EvidenceExtractor
+  ├── SandboxExtractor ($0 default for instant demos)
+  └── GeminiRestExtractor (VIP-gated live OCR/extraction -> Vertex AI ready)
+        │
+        ▼
+Pure Python 3 Stdlib Core IP (Zero LLM Math)
+  ├── factors.py    : Versioned MY-ESG-2025.1 registry
+  │                   (Suruhanjaya Tenaga Peninsular / Sabah / Sarawak grid + DESNZ / IPCC)
+  ├── calculator.py : Deterministic Decimal Scope 1 / 2 / 3 engine
+  │                   + full factor lineage & automatic review flags (confidence < 0.85)
+  └── report.py     : NSRF / IFRS S2 / Bursa CSI pack exporter
+                      (SHA-256 JSON manifest, formula-safe CSV, printable summary)
+```
+
+---
+
+## Engineering & Security Highlights
+
+- **Zero External Runtime Dependencies**: Built entirely on Python 3 stdlib serverless handlers on **Vercel Hobby (`$0`)**, ensuring fast cold starts and clean portability to Google Cloud (`asia-southeast1` with Firestore, GCS, and BigQuery).
+- **Localized Malaysian Emission Registry (`MY-ESG-2025.1`)**: Differentiates Peninsular Malaysia, Sabah, and Sarawak electricity grid emission factors alongside DESNZ/IPCC fuel and freight factors.
+- **Auditability by Design**: Every calculation outputs an immutable lineage record, flags low-confidence extractions (`< 0.85`) for human review, prevents CSV spreadsheet formula injection, and seals JSON report packs with SHA-256 hashes.
+- **Strict Web & API Hardening**: Enforces strict Content Security Policy (`script-src 'self'`, zero inline scripts/styles), constant-time VIP authentication, per-IP (`5/hr`) and global (`40/day`) rate limits, and `1.5 MB` magic-byte upload validation.
+
+---
+
+## Technology Stack
+
+- **Core Engine**: Pure Python 3 Stdlib (`Decimal`, `hashlib`, `unittest` — 17/17 passing)
+- **AI Extraction**: Pluggable Sandbox / Gemini REST API (Vertex AI migration path)
+- **Frontend**: Strict-CSP Vanilla HTML / CSS / JavaScript
+- **Hosting & Cloud Path**: Vercel Serverless (`$0` Hobby) → GCP (`asia-southeast1`, Firestore, GCS, BigQuery)

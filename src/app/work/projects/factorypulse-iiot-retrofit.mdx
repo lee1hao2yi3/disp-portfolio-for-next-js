@@ -1,0 +1,68 @@
+---
+title: "FactoryPulse — Industrial IoT Legacy Machine Retrofit POC"
+publishedAt: "2026-12-30"
+summary: "An end-to-end virtual factory simulator and live OEE monitoring dashboard demonstrating how Malaysian SME factories can retrofit non-IoT legacy machinery with full source code and data ownership."
+images:
+  - "/images/projects/factorypulse-iiot/cover.jpg"
+team:
+  - name: "Hao Yi Lee"
+    role: "Lead IIoT & Full-Stack Systems Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/haoyilee99"
+link: "https://factorypulse-retrofit-777757832434.asia-southeast1.run.app"
+---
+
+## Overview
+
+Many Malaysian SME manufacturing plants still operate reliable mechanical and CNC equipment manufactured before Industry 4.0 connectivity existed. Replacing functional machinery is capital-prohibitive, while off-the-shelf SaaS monitoring platforms often lock factories into recurring per-machine subscription fees and closed vendor clouds.
+
+**FactoryPulse** is an end-to-end proof-of-concept built around a **Forward Deployed Engineer (FDE) fixed-scope setup-and-handover model**—giving factory owners live Overall Equipment Effectiveness (`OEE = Availability × Performance × Quality`), predictive anomaly detection, and a transparent RM savings calculator with **100% source code and data ownership**.
+
+---
+
+## Live Cloud Demo
+
+Explore the live interactive demo hosted on **Google Cloud Run Starter Tier (`$0` / no billing linked)** in `asia-southeast1`, backed by **Firestore Enterprise** and **Firebase Auth (Google Sign-In)**:
+
+- **Live App**: [FactoryPulse Cloud Demo](https://factorypulse-retrofit-777757832434.asia-southeast1.run.app)
+- Trigger **Normal**, **Overheat Fault**, and **Vibration Spike** bursts directly from the dashboard header to observe live telemetry waveforms, anomaly alerts, and OEE impact.
+
+---
+
+## System Architecture
+
+```
+ESP32 Sensor Node (C++17 / PlatformIO)  ──or──  Python Hardware Emulator (mock_esp32.py)
+        │
+        │  HTTP POST (schema_version: "1.0", X-API-Key) / Optional MQTT
+        ▼
+Dual-Mode Telemetry Backend
+  ├── On-Premises Factory LAN: FastAPI + SQLite (WAL) + WebSocket / SSE (Docker Compose)
+  └── Cloud Run Live Demo:     Node.js 22 Express + WS + Firestore Enterprise + Firebase Auth
+        │
+        ▼
+React + TypeScript OEE Dashboard (Vite + Vanilla CSS)
+  ├── Live OEE Ring Gauge & SVG Temperature / Vibration Charts
+  ├── Hybrid ISO 20816 Threshold + Rolling Z-Score Anomaly Engine
+  ├── Before vs. After Retrofit RM ROI Calculator (with saved Firestore presets)
+  └── Exportable CSV Alert Log & Handover Ownership Pack
+```
+
+---
+
+## Engineering Highlights
+
+- **Ready-to-Flash ESP32 C++17 Firmware**: Built with PlatformIO/Arduino (`Wi-Fi HTTP POST`, `X-API-Key`, optional `ENABLE_MQTT` toggle) and verified on the host via a native `g++ -Wall -Wextra -Werror` test harness without requiring physical hardware in CI.
+- **Zero-Dependency Python Emulator**: Emits the exact `schema_version: "1.0"` JSON payload with CLI fault injection (`normal`, `overheat`, `vibration`, `mixed`) for portable laptop or client-site demonstrations.
+- **Hybrid Anomaly Detection**: Combines industrial ISO 20816 vibration/temperature thresholds with rolling statistical Z-score alerting to flag bearing wear or thermal drift early.
+- **Audited Cloud Security**: Firestore security rules scored `5/5` on independent security review, with owner-scoped ROI presets and Firebase ID token verification on mutating API routes.
+- **Self-Contained Handover**: Includes one-command `docker compose up --build -d` factory LAN deployment, BOM/wiring guides, and a portable mobile documentation pack.
+
+---
+
+## Technology Stack
+
+- **Edge / Firmware**: C++17 (ESP32 PlatformIO / Arduino), Python 3.12 Emulator
+- **On-Prem Backend**: FastAPI, SQLite (WAL mode), WebSocket / SSE, Docker Compose
+- **Cloud Demo Stack**: Node.js 22, Express, Google Cloud Run Starter Tier (`asia-southeast1`), Firestore Enterprise, Firebase Auth
+- **Frontend**: React, TypeScript, Vite, Vanilla CSS, Responsive SVG Telemetry Charts

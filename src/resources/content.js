@@ -161,32 +161,78 @@ const about = {
     title: "Technical skills",
     skills: [
       {
-        title: "Figma",
-        description: <>Able to prototype in Figma with Once UI with unnatural speed.</>,
-        // optional: leave the array empty if you don't want to display images
+        title: "Enterprise AI, Regulatory & ESG Systems",
+        description: (
+          <>
+            Building autonomous Malaysian corporate compliance platforms (CoSec AI, Companies Act
+            2016, SSM MBRS 2.0), deterministic Scope 1–3 carbon accounting engines (CarbonLedger MY,
+            IFRS S2 / NSRF), and explainable XAI underwriting systems (OptiRisk).
+          </>
+        ),
         images: [
           {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
+            src: "/images/projects/enterprise-ai/cover.jpg",
+            alt: "Enterprise AI Systems Suite",
             width: 16,
             height: 9,
           },
           {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
+            src: "/images/projects/carbonledger-esg/cover.jpg",
+            alt: "CarbonLedger MY ESG SaaS",
+            width: 16,
+            height: 9,
+          },
+          {
+            src: "/images/projects/cosec-ai/cover.jpg",
+            alt: "CoSec AI Consultancy Demo",
             width: 16,
             height: 9,
           },
         ],
       },
       {
-        title: "Next.js",
-        description: <>Building next gen apps with Next.js + Once UI + Supabase.</>,
-        // optional: leave the array empty if you don't want to display images
+        title: "Private & Governed Analytics AI",
+        description: (
+          <>
+            Architecting air-gapped local LLM BigQuery schema analysts (Ollama + Gradio 6) and
+            multi-layer read-only Text-to-SQL engines with GPU auto-scaling, PII redaction, and
+            C-level database authorizers.
+          </>
+        ),
         images: [
           {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "Project image",
+            src: "/images/projects/local-schema-analyst/cover.jpg",
+            alt: "Local Schema Analyst",
+            width: 16,
+            height: 9,
+          },
+          {
+            src: "/images/projects/telco-analytics/cover.jpg",
+            alt: "Telco Conversational Analytics",
+            width: 16,
+            height: 9,
+          },
+        ],
+      },
+      {
+        title: "Industrial IoT & Real-Time C++20 Systems",
+        description: (
+          <>
+            Developing legacy factory retrofit telemetry stacks (ESP32 C++17, FastAPI/SQLite, Cloud
+            Run & Firestore Enterprise) and zero-spin-lock C++20 AMR / CAN bus binary protocol
+            engines with CCITT CRC-16 validation.
+          </>
+        ),
+        images: [
+          {
+            src: "/images/projects/factorypulse-iiot/cover.jpg",
+            alt: "FactoryPulse IIoT Legacy Machine Retrofit",
+            width: 16,
+            height: 9,
+          },
+          {
+            src: "/images/projects/cpp-telemetry/cover.jpg",
+            alt: "Real-Time C++20 Telemetry Engine",
             width: 16,
             height: 9,
           },
@@ -194,7 +240,12 @@ const about = {
       },
       {
         title: "AI & RAG Engineering",
-        description: <>Developing domain-specific RAG agents using LangChain, FAISS vector embeddings, FastAPI, and LLMs.</>,
+        description: (
+          <>
+            Developing domain-specific RAG agents using LangChain, FAISS cosine vector embeddings,
+            FastAPI, Google Gemini, and edge Raspberry Pi deployments.
+          </>
+        ),
         images: [
           {
             src: "/images/projects/law-ai-agent/cover.jpg",
@@ -205,16 +256,14 @@ const about = {
         ],
       },
       {
-        title: "Enterprise AI & Regulatory Systems",
-        description: <>Building autonomous corporate compliance systems (Companies Act 2016, SSM MBRS 2.0), explainable XAI underwriting engines, and streaming telemetry pipelines.</>,
-        images: [
-          {
-            src: "/images/projects/enterprise-ai/cover.jpg",
-            alt: "Enterprise AI Systems Suite",
-            width: 16,
-            height: 9,
-          },
-        ],
+        title: "Full-Stack Web & Cloud Architecture",
+        description: (
+          <>
+            Shipping production apps with Next.js 15, React 19, TypeScript, strict-CSP Python
+            stdlib serverless APIs, Docker, Vercel, and Google Cloud Run + Firestore Enterprise.
+          </>
+        ),
+        images: [],
       },
     ],
   },

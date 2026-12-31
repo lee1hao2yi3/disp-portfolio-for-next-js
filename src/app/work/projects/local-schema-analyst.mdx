@@ -1,0 +1,64 @@
+---
+title: "Local Schema Analyst — Air-Gapped BigQuery SQL Analyst"
+publishedAt: "2026-12-31"
+summary: "A 100% private, air-gap ready, schema-only conversational BigQuery SQL analyst running locally via Ollama and Gradio 6 on both a MacBook M2 and an air-gapped RHEL CPU server alongside Apache Airflow."
+images:
+  - "/images/projects/local-schema-analyst/cover.jpg"
+team:
+  - name: "Hao Yi Lee"
+    role: "AI Systems & Data Security Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/haoyilee99"
+---
+
+## Overview
+
+Enterprise analytics teams frequently need conversational SQL assistance over complex BigQuery data warehouses, but strict InfoSec and data-governance policies prohibit uploading raw rows—or even sending table metadata—to external cloud LLM APIs.
+
+**Local Schema Analyst** solves this by operating strictly on **exported `INFORMATION_SCHEMA` metadata (JSON/CSV or SQL DDL)** with **zero GCP credentials and zero production data touched**. It runs identically on a developer's **MacBook M2 (16 GB)** and an **air-gapped enterprise RHEL CPU server (~500 GB RAM)** co-located with Apache Airflow.
+
+---
+
+## Privacy & Security Architecture
+
+```
+Exported BigQuery INFORMATION_SCHEMA (JSON / CSV / SQL DDL)
+        │  (Zero GCP keys, zero customer rows)
+        ▼
+Local Schema Indexer & Compact Prompt Builder (~200–500 tokens)
+        │
+        ▼
+Local Ollama Engine (127.0.0.1 loopback only)
+  ├── Stdlib HTTP streaming (think: false — avoids 30–60s hidden stalls)
+  ├── OLLAMA_FLASH_ATTENTION=1, OLLAMA_KV_CACHE_TYPE=q8_0, OLLAMA_KEEP_ALIVE=-1
+  └── Airflow-safe isolation: .venv, nice -n 10, OLLAMA_NUM_THREADS capped <= 50% cores
+        │
+        ▼
+Governance & Safety Post-Processor
+  ├── Read-only BigQuery SQL Linter (blocks DDL, DML, and stacked ';')
+  ├── PII Column Blocker & Regex Redactor (config/pii_policy.yaml)
+  └── Partition Filter Cost Warnings
+        │
+        ▼
+Gradio 6 UI (127.0.0.1:8501, share=False, telemetry disabled)
+  └── Local SQLite history (data/history.db) + 1-click .md / .html / .sql exports
+```
+
+---
+
+## Key Engineering Highlights
+
+- **Hard-Locked Local Privacy**: Enforces `share=False`, `127.0.0.1`-only loopback binding, and `GRADIO_ANALYTICS_ENABLED=False`—making accidental external tunneling or telemetry leakage impossible by construction.
+- **Zero-Overhead Local LLM Performance**: Replaced heavy SDK wrappers with Python stdlib Ollama streaming, compact `~200–500` token schema contexts, `q8_0` KV cache quantization, and `think: false` defaults to eliminate hidden chain-of-thought latency stalls on CPU servers.
+- **Airflow-Safe Server Co-Existence**: Designed with `nice -n 10` process priority, isolated virtual environments, offline bootstrap scripts (`setup_offline.sh`), and CPU thread caps (`<= 50%` of cores, max `16`) so production ETL schedules are never starved.
+- **Automated SQL & PII Guardrails**: Validates generated BigQuery SQL against read-only rules, warns on missing partition filters that could trigger expensive full-table scans, and enforces YAML-configured PII column redaction.
+- **Executive-Ready Deliverables**: Includes local SQLite session persistence, one-click Markdown/HTML/SQL exports, a MacBook-to-RHEL migration SOP, and a CyberSec & Infrastructure Review Brief.
+
+---
+
+## Technology Stack
+
+- **Runtime & UI**: Python 3, Gradio 6 (pinned for cross-OS parity), SQLite
+- **Local LLM Inference**: Ollama (`qwen2.5-coder:7b` / server-grade local models), Flash Attention, `q8_0` KV Cache
+- **Governance & Testing**: YAML PII Policy Engine, BigQuery Read-Only SQL Linter, `pytest` Automated Test Suite
+- **Deployment Targets**: macOS Apple Silicon (M2 16 GB) & Air-Gapped Enterprise RHEL Linux
